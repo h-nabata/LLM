@@ -1,0 +1,143 @@
+{
+  "Q": {
+    "engine_commit": "5ab8ce0ad248ac698c75783d711fdc94a207903d",
+    "weights": {
+      "int4": {
+        "id": "nxtlvltech/Qwen4-35B-A3B-B-Line-int4",
+        "revision": "d22d73d8e36bb86eaa60c696c576925df694e557"
+      },
+      "DFlash2": {
+        "id": "RadixArk/Qwen4-35B-A3B-Dflash2",
+        "revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7"
+      }
+    },
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "XEN_MTP": "",
+      "XEN_DRAFTER_MODEL": "",
+      "XEN_DRAFTER_MTP_FROM": "0",
+      "XEN_P2P_MODE": "host",
+      "XEN_REQ_LOG": "1"
+    },
+    "argv": [
+      "--host",
+      "127.0.0.1",
+      "--model",
+      "${MODEL_DIR}",
+      "--served-model-name",
+      "M2",
+      "--tp",
+      "1",
+      "--context",
+      "34816",
+      "--slots",
+      "1",
+      "--kv",
+      "bf16",
+      "--prefix-cache",
+      "0",
+      "--lookup",
+      "0",
+      "--vision",
+      "0",
+      "--drafter",
+      "1",
+      "--moe-cpu",
+      "off",
+      "--drafter-model",
+      "${DRAFT_DIR}",
+      "--drafter-feat-tap",
+      "1",
+      "--drafter-cut",
+      "0",
+      "--step-rows",
+      "32",
+      "--decode-wire",
+      "bf16"
+    ],
+    "params": {
+      "temperature": 0
+    },
+    "context": 34816
+  },
+  "M": {
+    "engine_commit": "6325dd2d603293c9de4b4dcf9934f8869b109269",
+    "weights": {
+      "W4-g32": {
+        "id": "nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-W4-g32",
+        "revision": "07cefb5a79e7cb7c9808af7f8cf22e9313872e58"
+      },
+      "QAT-g256": {
+        "id": "nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-QAT-g256",
+        "revision": "98411789e4891f951edb6e9c7fc97d845fc628e6"
+      },
+      "DBlaze-P8": {
+        "id": "nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-DBlaze-P8",
+        "revision": "ff85d86097ee20a480f9c28984e6dc101acdf048"
+      },
+      "KVQSA-13Global": {
+        "id": "nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-KVQSA-13Global",
+        "revision": "f6bcebbeb3ccef21b2b469ec326e1a2865bd8a73"
+      }
+    },
+    "env": {
+      "XEN_MUSE_QAT_FULL": "1",
+      "XEN_MUSE_QAT_HEAD": "1",
+      "XEN_MUSE_QAT_ONEDNN": "1",
+      "XEN_MUSE_QAT_DIR": "${QAT_DIR}/qat",
+      "XEN_DFLASH_TREE_TEMP": "1.4",
+      "XEN_REQ_LOG": "1"
+    },
+    "argv": [
+      "--host",
+      "127.0.0.1",
+      "--model",
+      "${MODEL_DIR}",
+      "--drafter",
+      "1",
+      "--drafter-model",
+      "${DRAFT_DIR}",
+      "--drafter-int4",
+      "1",
+      "--draft-vocab",
+      "0",
+      "--drafter-wide",
+      "15",
+      "--drafter-tree",
+      "7",
+      "--drafter-tree-wide",
+      "23",
+      "--tp",
+      "1",
+      "--kv",
+      "int4",
+      "--slots",
+      "1",
+      "--context",
+      "147456",
+      "--copy-lookup",
+      "0",
+      "--lookup",
+      "4",
+      "--prefix-cache",
+      "0",
+      "--prefix-cache-gib",
+      "4",
+      "--served-model-name",
+      "muse",
+      "--qsa-model",
+      "${QSA_DIR}/muse_kvqsa_13global.safetensors",
+      "--qsa-topk",
+      "512"
+    ],
+    "params": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64,
+      "min_p": 0,
+      "repetition_penalty": 1
+    },
+    "context": 147456
+  }
+}
